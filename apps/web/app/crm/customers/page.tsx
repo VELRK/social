@@ -1,0 +1,127 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { DashboardLayout } from "@/components/DashboardLayout";
+import { ModuleHeader } from "@/components/ModuleHeader";
+import { ConnectHub } from "@/components/ConnectHub";
+import { apiFetch } from "@/lib/api";
+import styles from "../../dashboard/dashboard.module.css";
+import shared from "../../page.module.css";
+
+interface Customer {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: string;
+}
+
+export default function CustomersPage() {
+  const [items, setItems] = useState<Customer[]>([]);
+  const [search, setSearch] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "" });
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    const result = await apiFetch<Customer[]>(`/customers?${params}`);
+    if (result.success && result.data) setItems(result.data);
+  }, [search]);
+
+  useEffect(() => { load(); }, [load]);
+
+  async function handleCreate(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const result = await apiFetch("/customers", {
+      method: "POST",
+      body: JSON.stringify(form),
+    });
+    if (!result.success) {
+      setError(result.error?.message ?? "Failed to create customer");
+      return;
+    }
+    setShowForm(false);
+    setForm({ firstName: "", lastName: "", email: "", phone: "" });
+    load();
+  }
+
+  return (
+    <DashboardLayout>
+      <ModuleHeader path="/crm/customers" title="Customers" subtitle="Contacts and buyer profiles">
+        <button className={shared.primaryBtn} onClick={() => setShowForm(true)}>
+          Add customer
+        </button>
+      </ModuleHeader>
+
+      <ConnectHub variant="compact" />
+
+      <div className={styles.toolbar}>
+        <input
+          className={styles.searchInput}
+          placeholder="Search by name, email, phone..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      {items.length === 0 ? (
+        <div className={styles.empty}>No customers yet. Add your first customer.</div>
+      ) : (
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((c) => (
+              <tr key={c.id}>
+                <td>{[c.firstName, c.lastName].filter(Boolean).join(" ") || "—"}</td>
+                <td>{c.email ?? "—"}</td>
+                <td>{c.phone ?? "—"}</td>
+                <td><span className={`${styles.badge} ${styles.badgeActive}`}>{c.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {showForm && (
+        <div className={styles.modal} onClick={() => setShowForm(false)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <h2>New customer</h2>
+            {error && <div className={shared.error}>{error}</div>}
+            <form onSubmit={handleCreate}>
+              <div className={shared.row}>
+                <div className={shared.formGroup}>
+                  <label>First name</label>
+                  <input value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+                </div>
+                <div className={shared.formGroup}>
+                  <label>Last name</label>
+                  <input value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+                </div>
+              </div>
+              <div className={shared.formGroup}>
+                <label>Email</label>
+                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              </div>
+              <div className={shared.formGroup}>
+                <label>Phone</label>
+                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              </div>
+              <button type="submit" className={shared.submitBtn}>Create</button>
+            </form>
+          </div>
+        </div>
+      )}
+    </DashboardLayout>
+  );
+}

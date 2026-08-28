@@ -1,0 +1,43 @@
+{
+  "name": "@ai-business-saas/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsx watch src/app/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/app/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-business-saas/ai-core": "*",
+    "@ai-business-saas/connector-core": "*",
+    "@ai-business-saas/channel-core": "*",
+    "@ai-business-saas/config": "*",
+    "@ai-business-saas/database": "*",
+    "@ai-business-saas/logger": "*",
+    "@ai-business-saas/mcp-core": "*",
+    "@ai-business-saas/shared-types": "*",
+    "@ai-business-saas/validation": "*",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
