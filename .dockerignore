@@ -1,0 +1,11 @@
+node_modules
+apps/*/node_modules
+apps/*/dist
+apps/web/.next
+.git
+uploads
+*.log
+.env
+apps/api/.env
+apps/web/.env.local
+coverage

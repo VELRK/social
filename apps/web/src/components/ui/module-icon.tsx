@@ -1,0 +1,68 @@
+'use client';
+
+import {
+  AppWindow,
+  BadgePercent,
+  BarChart3,
+  Bell,
+  Boxes,
+  Building2,
+  Circle,
+  Contact,
+  CreditCard,
+  Flag,
+  FolderTree,
+  LayoutDashboard,
+  ListTree,
+  Lock,
+  MessageCircle,
+  Package,
+  Plug,
+  Receipt,
+  Rocket,
+  ScrollText,
+  Settings,
+  Shield,
+  ShoppingCart,
+  Star,
+  Tag,
+  TicketPercent,
+  Truck,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+
+const ICONS: Record<string, LucideIcon> = {
+  AppWindow,
+  BadgePercent,
+  BarChart3,
+  Bell,
+  Boxes,
+  Building2,
+  Contact,
+  CreditCard,
+  Flag,
+  FolderTree,
+  LayoutDashboard,
+  ListTree,
+  Lock,
+  MessageCircle,
+  Package,
+  Plug,
+  Receipt,
+  Rocket,
+  ScrollText,
+  Settings,
+  Shield,
+  ShoppingCart,
+  Star,
+  Tag,
+  TicketPercent,
+  Truck,
+  Users,
+};
+
+export function ModuleIcon({ name, size = 18 }: { name?: string | null; size?: number }) {
+  const Icon = (name && ICONS[name]) || Circle;
+  return <Icon size={size} strokeWidth={1.75} />;
+}

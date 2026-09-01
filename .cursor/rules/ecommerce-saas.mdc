@@ -1,0 +1,16 @@
+---
+description: Multi-tenant Ecommerce SaaS architecture, RBAC, and phased implementation rules for this repository.
+alwaysApply: true
+---
+
+Follow `.cursor/skills/ecommerce-saas/SKILL.md` for all work in this repository.
+
+This is a multi-tenant Ecommerce SaaS (NestJS + Next.js + Prisma + MySQL), not a simple storefront.
+
+- Inspect existing code before changing it. Implement one module at a time. Follow phases.
+- Never trust `tenant_id` from the client. Scope every tenant-owned query by server-resolved tenant.
+- Never hardcode `if (user.role === "admin")`. Use User → Role → Permission and `@RequirePermission('module.action')`.
+- Business logic lives in services, not controllers.
+- Before coding a module: architecture, database, APIs, permissions, tests — then implementation.
+- Tenant A must never access Tenant B data.
+- Do not mark a module complete if the quality gate in `.cursor/skills/ecommerce-saas/quality-gate.md` fails.
